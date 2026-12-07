@@ -86,6 +86,32 @@ canvas.done {
     grid-template-columns: 1fr;
   }
 }
+/* Mobile layout fix */
+
+.cards {
+  grid-template-columns: 1fr;
+  width: 100%;
+  gap: 18px;
+}
+
+.card {
+  width: 100%;
+  min-height: 150px;
+}
+
+.message {
+  min-height: 150px;
+  overflow-wrap: anywhere;
+}
+
+canvas {
+  touch-action: pan-y;
+}
+
+body {
+  overflow-x: hidden;
+}
+  
 </style>
 </head>
 
