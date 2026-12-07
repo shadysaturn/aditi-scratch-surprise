@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Aditi 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffe4ec,#e9ddff);
+  color: #49364d;
+  text-align: center;
+  padding: 30px 16px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+.subtitle {
+  color: #765c78;
+  margin-bottom: 28px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
+
+.card {
+  min-height: 145px;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 5px 15px #b99bbd55;
+}
+
+.message {
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity .5s;
+}
+
+canvas.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.note {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #765c78;
+}
+
+@media(max-width:380px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Hey Aditi! 🎀</h1>
+<p class="subtitle">
+  Aaj kuch alag karte hain... 👀<br>
+  Scratch karke dekh kya chhupa hai!
+</p>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="message">
+      Yahan tera pehla surprise hoga 💗
+    </div>
+    <canvas></canvas>
+  </div>
+
+  <div class="card">
+    <div class="message">
+      Yahan apna funny message likhna 😂
+    </div>
+    <canvas></canvas>
+  </div>
+
+  <div class="card">
+    <div class="message">
+      Ek special memory yahan hogi ✨
+    </div>
+    <canvas></canvas>
+  </div>
+
+  <div class="card">
+    <div class="message">
+      Last wala surprise sabse special hai 💌
+    </div>
+    <canvas></canvas>
+  </div>
+
+</div>
+
+<p class="note">
+  Saare cards scratch karna... abhi aur bhi baaki hai! 🌷
+</p>
+
+</div>
+
+<script>
+document.querySelectorAll("canvas").forEach(canvas => {
+  const ctx = canvas.getContext("2d");
+  const card = canvas.parentElement;
+
+  function setup() {
+    const rect = card.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle = "#b99acb";
+    ctx.fillRect(0,0,rect.width,rect.height);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 16px Trebuchet MS";
+    ctx.textAlign = "center";
+    ctx.fillText("SCRATCH ME ✨",rect.width/2,rect.height/2);
+
+    ctx.globalCompositeOperation = "destination-out";
+  }
+
+  setup();
+
+  let scratching = false;
+
+  function scratch(e) {
+    if (!scratching) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    ctx.beginPath();
+    ctx.arc(x,y,19,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    scratching = true;
+    canvas.setPointerCapture(e.pointerId);
+    scratch(e);
+  });
+
+  canvas.addEventListener("pointermove", scratch);
+
+  canvas.addEventListener("pointerup", () => {
+    scratching = false;
+  });
+
+  canvas.addEventListener("pointercancel", () => {
+    scratching = false;
+  });
+});
+</script>
+</body>
+</html>
